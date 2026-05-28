@@ -1,0 +1,26 @@
+[project]
+name = "slurm-launcher"
+version = "0.1.0"
+description = "Tiny helper that re-submits a Python script as a Slurm batch job when run on a login node."
+requires-python = ">=3.10"
+authors = [{ name = "Koby Lewis", email = "kobyjlewis@gmail.com" }]
+dependencies = [
+    "jinja2>=3.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Plyb/slurm-launcher"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/slurm_launcher"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/slurm_launcher/templates/slurm.jinja" = "slurm_launcher/templates/slurm.jinja"
+"src/slurm_launcher/py.typed" = "slurm_launcher/py.typed"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/slurm_launcher"]
