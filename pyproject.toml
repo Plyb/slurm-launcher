@@ -2,6 +2,7 @@
 name = "slurm-launcher"
 version = "0.1.0"
 description = "Tiny helper that re-submits a Python script as a Slurm batch job when run on a login node."
+readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Koby Lewis", email = "kobyjlewis@gmail.com" }]
 dependencies = [
